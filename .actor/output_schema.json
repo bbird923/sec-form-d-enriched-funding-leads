@@ -1,0 +1,18 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "SEC Form D Enriched Operating Startup Funding Leads Output",
+    "description": "Flat, Clay/n8n/CRM-ready records of newly funded US operating companies parsed directly from official SEC EDGAR Form D XML filings, with executive contacts, funding amounts, optional DNS email verification, lead scores, and outreach hooks.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Enriched Form D Funding Leads Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary Metrics",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

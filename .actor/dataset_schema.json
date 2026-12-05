@@ -1,0 +1,133 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "cik": { "type": "string" },
+            "accessionNumber": { "type": "string" },
+            "filingDate": { "type": "string" },
+            "formType": { "type": "string" },
+            "isAmendment": { "type": "boolean" },
+            "entityName": { "type": "string" },
+            "entityType": { "type": "string" },
+            "yearOfIncorporation": { "type": ["string", "null"] },
+            "industryGroupType": { "type": "string" },
+            "industrySubGroup": { "type": "string" },
+            "isOperatingCompany": { "type": "boolean" },
+            "stateOrCountry": { "type": "string" },
+            "city": { "type": "string" },
+            "zipCode": { "type": "string" },
+            "phoneNumber": { "type": "string" },
+            "totalOfferingAmount": { "type": ["number", "null"] },
+            "totalAmountSold": { "type": ["number", "null"] },
+            "totalRemaining": { "type": ["number", "null"] },
+            "isIndefiniteOffering": { "type": "boolean" },
+            "percentSold": { "type": ["number", "null"] },
+            "minimumInvestmentAccepted": { "type": ["number", "null"] },
+            "totalNumberAlreadyInvested": { "type": ["integer", "null"] },
+            "hasNonAccreditedInvestors": { "type": ["boolean", "null"] },
+            "federalExemptions": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "dateOfFirstSale": { "type": ["string", "null"] },
+            "primaryExecutiveName": { "type": "string" },
+            "primaryExecutiveTitle": { "type": "string" },
+            "relatedPersonsCount": { "type": "integer" },
+            "relatedPersons": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "fullName": { "type": "string" },
+                        "relationships": {
+                            "type": "array",
+                            "items": { "type": "string" }
+                        },
+                        "titleClarification": { "type": "string" },
+                        "city": { "type": "string" },
+                        "stateOrCountry": { "type": "string" }
+                    }
+                }
+            },
+            "inferredDomain": { "type": "string" },
+            "websiteUrl": { "type": "string" },
+            "domainVerified": { "type": "boolean" },
+            "emailProvider": { "type": "string" },
+            "hasMx": { "type": ["boolean", "null"] },
+            "hasSpf": { "type": ["boolean", "null"] },
+            "hasDmarc": { "type": ["boolean", "null"] },
+            "targetPersona": { "type": "string" },
+            "leadScore": { "type": "integer" },
+            "leadTier": { "type": "string" },
+            "scoringSignals": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "outreachHook": { "type": "string" },
+            "secFilingUrl": { "type": "string" },
+            "primaryXmlUrl": { "type": "string" },
+            "enrichedAt": { "type": "string" }
+        },
+        "required": [
+            "cik",
+            "accessionNumber",
+            "filingDate",
+            "formType",
+            "entityName",
+            "leadScore",
+            "leadTier"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "SEC Form D Funded Operating Startups",
+            "transformation": {
+                "fields": [
+                    "filingDate",
+                    "formType",
+                    "entityName",
+                    "industryGroupType",
+                    "stateOrCountry",
+                    "city",
+                    "totalAmountSold",
+                    "totalOfferingAmount",
+                    "totalNumberAlreadyInvested",
+                    "federalExemptions",
+                    "primaryExecutiveName",
+                    "primaryExecutiveTitle",
+                    "inferredDomain",
+                    "emailProvider",
+                    "leadScore",
+                    "leadTier",
+                    "outreachHook",
+                    "secFilingUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "filingDate": { "label": "Filing Date", "format": "text" },
+                    "formType": { "label": "Form", "format": "text" },
+                    "entityName": { "label": "Company", "format": "text" },
+                    "industryGroupType": { "label": "Industry", "format": "text" },
+                    "stateOrCountry": { "label": "State", "format": "text" },
+                    "city": { "label": "City", "format": "text" },
+                    "totalAmountSold": { "label": "Amount Sold ($)", "format": "number" },
+                    "totalOfferingAmount": { "label": "Total Offering ($)", "format": "number" },
+                    "totalNumberAlreadyInvested": { "label": "Investors", "format": "number" },
+                    "federalExemptions": { "label": "Exemptions", "format": "array" },
+                    "primaryExecutiveName": { "label": "Primary Executive", "format": "text" },
+                    "primaryExecutiveTitle": { "label": "Exec Title", "format": "text" },
+                    "inferredDomain": { "label": "Verified Domain", "format": "text" },
+                    "emailProvider": { "label": "Email Provider", "format": "text" },
+                    "leadScore": { "label": "Lead Score", "format": "number" },
+                    "leadTier": { "label": "Lead Tier", "format": "text" },
+                    "outreachHook": { "label": "Outreach Hook", "format": "text" },
+                    "secFilingUrl": { "label": "SEC Filing", "format": "link" }
+                }
+            }
+        }
+    }
+}

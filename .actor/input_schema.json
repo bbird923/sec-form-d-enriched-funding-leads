@@ -1,0 +1,114 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "US SEC EDGAR Form D Operating Startup Funding Leads Input",
+    "description": "Pull newly filed US SEC EDGAR Form D and D/A filings, parse official primary_doc.xml records, automatically filter out pooled investment funds/SPVs/LPs, enrich with optional DNS/MX domain verification, and score every operating startup for your B2B GTM motion.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "maxFilings": {
+            "title": "Max Matching Filings to Output",
+            "type": "integer",
+            "description": "Maximum number of qualified filings to enrich and push to the dataset. Only pushed items are charged.",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 200,
+            "sectionCaption": "Filing Scope & Operating Startup Filter",
+            "sectionDescription": "Control how many recent SEC Form D filings to fetch and how strictly to strip out non-operating investment funds and SPVs."
+        },
+        "formTypes": {
+            "title": "Form Types",
+            "type": "array",
+            "description": "SEC Form D filing types to include. 'D' covers new Reg D offerings; 'D/A' covers amendments reporting updated amounts sold.",
+            "editor": "stringList",
+            "default": [
+                "D",
+                "D/A"
+            ],
+            "prefill": [
+                "D",
+                "D/A"
+            ]
+        },
+        "excludeFundsAndSpvs": {
+            "title": "Exclude Investment Funds, SPVs, REITs & LP Shells",
+            "type": "boolean",
+            "description": "Core signal filter: strips out Pooled Investment Funds, feeder funds, offshore vehicles, REITs, syndicates, and LP capital shells (~70% of raw Form D noise) so you only pay for real operating startups.",
+            "default": true
+        },
+        "maxScanCount": {
+            "title": "Max Raw SEC Filings to Scan",
+            "type": "integer",
+            "description": "Upper bound on raw SEC Form D entries scanned to find enough matching operating startups (especially useful when strict industry, state, or minimum amount filters are active).",
+            "default": 60,
+            "minimum": 5,
+            "maximum": 400
+        },
+        "minAmountSoldUsd": {
+            "title": "Minimum Amount Sold (USD)",
+            "type": "integer",
+            "description": "Only output filings where totalAmountSold is at least this USD threshold (e.g. 500000 for $500k+ raises). Set 0 to include all amounts.",
+            "default": 0,
+            "minimum": 0,
+            "sectionCaption": "Funding, Industry & Geography Filters"
+        },
+        "industryGroups": {
+            "title": "Industry Groups Whitelist (Optional)",
+            "type": "array",
+            "description": "Filter by SEC Form D industryGroupType (case-insensitive substring match, e.g. 'Technology', 'Biotechnology', 'Health Care', 'Commercial', 'Energy'). Leave empty to include all operating industries.",
+            "editor": "stringList",
+            "default": []
+        },
+        "states": {
+            "title": "US States / Jurisdiction Codes (Optional)",
+            "type": "array",
+            "description": "Filter by 2-letter issuer state code (e.g. 'CA', 'NY', 'TX', 'MA', 'WA'). Leave empty to include all jurisdictions.",
+            "editor": "stringList",
+            "default": []
+        },
+        "targetPersona": {
+            "title": "Target GTM Persona (Scoring & Outreach Hook)",
+            "type": "string",
+            "description": "Tailors the 0-100 leadScore, leadTier, scoringSignals, and zero-hallucination outreachHook to your sales or sourcing workflow.",
+            "editor": "select",
+            "default": "b2b_saas_sales",
+            "enum": [
+                "b2b_saas_sales",
+                "recruiting_staffing",
+                "dev_agency_consulting",
+                "vc_pe_sourcing",
+                "general"
+            ],
+            "enumTitles": [
+                "B2B SaaS Sales & SDR Prospecting",
+                "Technical Recruiting & Executive Staffing",
+                "Dev Agencies, Cloud & GTM Consulting",
+                "VC / PE Deal Sourcing & Co-Investment",
+                "General B2B Research & CRM Enrichment"
+            ],
+            "sectionCaption": "Lead Scoring & Domain Enrichment"
+        },
+        "enableDomainEnrichment": {
+            "title": "Enable Company Domain Inference & DNS MX/SPF/DMARC Check",
+            "type": "boolean",
+            "description": "Infers likely corporate domains from the operating company name and runs fast DNS MX/SPF/DMARC lookups to verify active business email infrastructure (Google Workspace, Microsoft 365, etc.).",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent SEC XML Fetches",
+            "type": "integer",
+            "description": "Concurrent XML download workers (rate-limited automatically to <= 6 req/s to respect SEC EDGAR fair-access policy).",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 6,
+            "sectionCaption": "SEC EDGAR Fair-Access Settings"
+        },
+        "userAgent": {
+            "title": "Custom SEC EDGAR User-Agent (Optional)",
+            "type": "string",
+            "description": "Descriptive User-Agent required by SEC EDGAR fair-access rules (format: 'AppName/Version (contact: email@domain.com)'). Leave empty to use the built-in compliant default.",
+            "editor": "textfield",
+            "default": ""
+        }
+    }
+}

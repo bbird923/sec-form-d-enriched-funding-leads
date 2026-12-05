@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "sec-form-d-enriched-funding-leads",
+    "title": "US SEC EDGAR Form D Operating Startup Funding Leads & DNS Enricher",
+    "description": "Extract newly funded US operating startups directly from official SEC EDGAR Form D & D/A XML filings. Automatically strips out 70%+ pooled investment funds, SPVs, REITs, and LP shells; extracts executives, funding amounts, Reg D exemptions, optional domain/MX email provider verification, 0-100 persona lead scores, and zero-hallucination outreach hooks.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile"
+}
